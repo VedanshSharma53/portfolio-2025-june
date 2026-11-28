@@ -117,17 +117,17 @@
             <li>Built the daily water ledger: 8 forms for reservoir levels, inflows and drawls, with a draft → submitted → verified workflow, an audit trail and unit conversion (MLD to MGD, cusecs to TMC).</li>
             <li>Designed access control for 200 users, including all senior officials: 7 roles scoped by phase, unit and subunit, plus TOTP two-factor login.</li>
             <li>Built Twinr, the Himayat Sagar and Osman Sagar reservoir dashboard (React, Express, Prisma), which signs users in through the portal’s session check.</li>
-            <li>Set up automatic deploys on the on-premise Windows server: a scheduled task pulls the prod branch every 3 minutes, rebuilds the React app into IIS, restarts the FastAPI service (NSSM) and checks its health.</li>
+            <li>Deploy to audited government infrastructure (VAPT): on-premise GPU servers with DNS through the State Data Center (SDC). A scheduled task pulls the prod branch every 3 minutes, rebuilds the React app into IIS, restarts the FastAPI service (NSSM) and checks its health.</li>
           </ul>
 
-          <figure class="pipeline" aria-label="Deployment pipeline: merge to prod, scheduled pull every 3 minutes, build into IIS, restart with NSSM, health check">
-            <figcaption class="mono">Deployment pipeline</figcaption>
+          <figure class="pipeline" aria-label="Deployment pipeline on government servers: merge to prod, scheduled pull every 3 minutes, build into IIS, restart with NSSM, health check, served through State Data Center DNS">
+            <figcaption class="mono">Deployment pipeline · government GPU servers · SDC DNS · VAPT-audited</figcaption>
             <ol class="pipeline__steps">
               <li><span class="mono">01</span><strong>Merge to prod</strong><small>the release branch</small></li>
               <li><span class="mono">02</span><strong>Scheduled pull</strong><small>every 3 minutes</small></li>
               <li><span class="mono">03</span><strong>Build into IIS</strong><small>if the frontend changed</small></li>
               <li><span class="mono">04</span><strong>Restart with NSSM</strong><small>if the backend changed</small></li>
-              <li><span class="mono">05</span><strong>Health check</strong><small>on-premise server</small></li>
+              <li><span class="mono">05</span><strong>Health check</strong><small>live through SDC DNS</small></li>
             </ol>
           </figure>
 
