@@ -8,13 +8,12 @@
   var themeBtn = document.getElementById('theme');
   function currentTheme() {
     var set = root.getAttribute('data-theme');
-    if (set) return set;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return set || 'dark';
   }
   themeBtn.addEventListener('click', function () {
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    try { localStorage.setItem('theme-v2', next); } catch (e) {}
   });
 
   /* Hyderabad clock */

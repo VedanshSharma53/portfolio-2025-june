@@ -14,12 +14,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>
     (function () {
       document.documentElement.className += ' js';
       var t = 'dark';
-      try { if (localStorage.getItem('theme') === 'light') t = 'light'; } catch (e) {}
+      // 'theme-v2' starts everyone on dark; light choices saved under the old key are ignored.
+      try { if (localStorage.getItem('theme-v2') === 'light') t = 'light'; } catch (e) {}
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -56,7 +57,7 @@
       </h1>
       <div class="hero__grid">
         <p class="hero__lede reveal">
-          FDSE intern at HMWSSB, where I build the command center that tracks live, city-wide water transmission for Hyderabad. Computer Science student at MLR Institute of Technology.
+          FDSE intern at HMWSSB, where I lead a team of interns building the operations portal for the Godavari drinking water scheme and a billing and collection dashboard. Computer Science student at MLR Institute of Technology.
         </p>
         <dl class="hero__meta reveal">
           <div><dt class="mono">Now</dt><dd>FDSE Intern, HMWSSB</dd></div>
@@ -83,8 +84,8 @@
           <p class="num__label">document lookup time after adding semantic search</p>
         </div>
         <div class="num reveal">
-          <p class="num__value"><span data-count="50">50</span>+</p>
-          <p class="num__label">users on role-based login with JWT and two-factor auth</p>
+          <p class="num__value"><span data-count="200">200</span></p>
+          <p class="num__label">users, including all senior officials, on role-based access with two-factor login</p>
         </div>
         <div class="num reveal">
           <p class="num__value">1<sup>st</sup>&thinsp;×2</p>
@@ -109,27 +110,40 @@
         <div class="job__body">
           <h3>Hyderabad Metropolitan Water Supply &amp; Sewerage Board</h3>
           <p class="job__role">FDSE Intern</p>
+          <p class="job__sub mono">Water transmission portal</p>
           <ul class="ticks">
-            <li>Built a dashboard (React, FastAPI, PostgreSQL) that senior officials, including IAS officers, use to track live water flow and inflow for the Godavari Water Supply Scheme.</li>
-            <li>Added indexes on time-series tables so history queries read the latest rows through an index instead of scanning the full table.</li>
-            <li>Built login with role-based access (admin, engineer, field operator), JWT and two-factor authentication (TOTP) for 50+ users.</li>
-            <li>Set up CI/CD with GitHub Actions on a self-hosted runner: every push redeploys automatically, PM2 keeps services running, and Cloudflare Tunnel exposes the on-premise server over HTTPS without opening ports.</li>
-            <li>Built a prototype that reads Telugu text from WhatsApp complaint images (Google Vision OCR), matches it to 300 ward names and plots the complaints on a map for field officers.</li>
+            <li>Lead a team of 3 interns on the GDWSS operations portal (React, TypeScript, FastAPI, PostgreSQL) for the Godavari Drinking Water Supply Scheme; planned the architecture and wrote about half of its 471 commits.</li>
+            <li>Built the command centre where senior officials, including IAS officers, see water supplied (MGD), energy per MGD and open critical faults, from hourly pump, electrical and plant readings logged by shift staff.</li>
+            <li>Built the daily water ledger: 8 forms for reservoir levels, inflows and drawls, with a draft → submitted → verified workflow, an audit trail and unit conversion (MLD to MGD, cusecs to TMC).</li>
+            <li>Designed access control for 200 users, including all senior officials: 7 roles scoped by phase, unit and subunit, plus TOTP two-factor login.</li>
+            <li>Built Twinr, the Himayat Sagar and Osman Sagar reservoir dashboard (React, Express, Prisma), which signs users in through the portal’s session check.</li>
+            <li>Set up automatic deploys on the on-premise Windows server: a scheduled task pulls the prod branch every 3 minutes, rebuilds the React app into IIS, restarts the FastAPI service (NSSM) and checks its health.</li>
           </ul>
 
-          <figure class="pipeline" aria-label="Deployment pipeline: push, GitHub Actions on a self-hosted runner, PM2, Cloudflare Tunnel, HTTPS">
+          <figure class="pipeline" aria-label="Deployment pipeline: merge to prod, scheduled pull every 3 minutes, build into IIS, restart with NSSM, health check">
             <figcaption class="mono">Deployment pipeline</figcaption>
             <ol class="pipeline__steps">
-              <li><span class="mono">01</span><strong>git push</strong><small>triggers a deploy</small></li>
-              <li><span class="mono">02</span><strong>GitHub Actions</strong><small>self-hosted runner</small></li>
-              <li><span class="mono">03</span><strong>PM2</strong><small>keeps services running</small></li>
-              <li><span class="mono">04</span><strong>Cloudflare Tunnel</strong><small>no open ports</small></li>
-              <li><span class="mono">05</span><strong>HTTPS</strong><small>on-premise server</small></li>
+              <li><span class="mono">01</span><strong>Merge to prod</strong><small>the release branch</small></li>
+              <li><span class="mono">02</span><strong>Scheduled pull</strong><small>every 3 minutes</small></li>
+              <li><span class="mono">03</span><strong>Build into IIS</strong><small>if the frontend changed</small></li>
+              <li><span class="mono">04</span><strong>Restart with NSSM</strong><small>if the backend changed</small></li>
+              <li><span class="mono">05</span><strong>Health check</strong><small>on-premise server</small></li>
             </ol>
           </figure>
 
+          <p class="job__sub mono">Revenue dashboard</p>
+          <ul class="ticks">
+            <li>Lead the billing and collection dashboard (FastAPI, PostgreSQL, Chart.js). Bills and payments sync nightly from the billing API, and officers drill down from municipal corporation to zone, division, circle and ward.</li>
+            <li>Fixed a production stall where an idle database session held a lock on the reporting view for 25 hours, by adding statement and idle-transaction timeouts.</li>
+          </ul>
+
+          <p class="job__sub mono">Prototype</p>
+          <ul class="ticks">
+            <li>Complaint mapper: Google Vision OCR reads Telugu text from WhatsApp complaint images, matches it to 300 ward names and plots each complaint on a map for field officers.</li>
+          </ul>
+
           <ul class="stack" aria-label="Stack">
-            <li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>JWT</li><li>TOTP</li><li>GitHub Actions</li><li>PM2</li><li>Cloudflare Tunnel</li><li>Google Vision OCR</li>
+            <li>React</li><li>TypeScript</li><li>FastAPI</li><li>PostgreSQL</li><li>Express</li><li>Prisma</li><li>Chart.js</li><li>TOTP</li><li>IIS</li><li>NSSM</li><li>Google Vision OCR</li>
           </ul>
         </div>
       </article>
@@ -166,8 +180,8 @@
         <div class="project__text">
           <p class="project__no mono">A</p>
           <h3>KisaanSeva — Farm Marketplace <span class="tag tag--live"><span class="dot" aria-hidden="true"></span>Live</span></h3>
-          <p>Farmers list crops and buyers pay them directly. Login with Passport.js, payments with Razorpay and location maps with Mapbox.</p>
-          <ul class="stack"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Razorpay</li><li>Passport.js</li><li>Mapbox</li></ul>
+          <p>Farmers list crops with photos and a map location. Buyers pay through Razorpay, and each purchase is saved with its payment status. Login with Passport.js, Joi validation on forms, and reviews and ratings on listings.</p>
+          <ul class="stack"><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Razorpay</li><li>Passport.js</li><li>Mapbox</li><li>Cloudinary</li></ul>
           <p class="links">
             <a href="https://kisaansevaprod.vercel.app/" target="_blank" rel="noopener">Live <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/VedanshSharma53/Kisaan-Setu-Fair-Trade-Fresh-Produce" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -179,7 +193,7 @@
             <ol>
               <li class="flow__step"><span class="flow__n">1</span><div><strong>Farmer logs in and lists a crop</strong><small>Passport.js</small></div></li>
               <li class="flow__step"><span class="flow__n">2</span><div><strong>Buyer finds it on the map</strong><small>Mapbox</small></div></li>
-              <li class="flow__step"><span class="flow__n">3</span><div><strong>Buyer pays the farmer directly</strong><small>Razorpay</small></div></li>
+              <li class="flow__step"><span class="flow__n">3</span><div><strong>Buyer pays through Razorpay</strong><small>purchase saved with its status</small></div></li>
             </ol>
             <p class="flow__aside"><span><b>Data</b>MongoDB</span><span>Express API</span></p>
           </div>
@@ -190,9 +204,9 @@
         <div class="project__text">
           <p class="project__no mono">B</p>
           <h3>Document Search &amp; RAG Chatbot</h3>
-          <p>Users upload PDF or DOCX files. The text is split into chunks, embedded and stored in Milvus, the files go to S3, and a chatbot answers questions from the documents.</p>
-          <p>The frontend and backend are dockerized with Docker Compose. GitHub Actions deploys to AWS EC2 on every push and runs a health check after deployment.</p>
-          <ul class="stack"><li>FastAPI</li><li>Milvus</li><li>AWS EC2 &amp; S3</li><li>Docker</li><li>GitHub Actions</li></ul>
+          <p>Users upload PDF or DOCX files. The text is split into 200-word chunks, embedded with all-MiniLM-L6-v2 and stored in Milvus, the files go to S3, and a chatbot answers from the closest chunks.</p>
+          <p>Docker Compose runs the frontend and backend. A GitHub Actions runner on EC2 rebuilds the stack on every push and fails the deploy if the health check fails.</p>
+          <ul class="stack"><li>FastAPI</li><li>Milvus</li><li>Sentence Transformers</li><li>AWS EC2 &amp; S3</li><li>Docker</li><li>GitHub Actions</li></ul>
           <p class="links"><a href="https://github.com/VedanshSharma53/KD-83" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
         </div>
         <div class="project__visual">
@@ -200,8 +214,8 @@
             <p class="flow__title mono">How it works</p>
             <ol>
               <li class="flow__step"><span class="flow__n">1</span><div><strong>Upload PDF / DOCX</strong><small>original file stored in S3</small></div></li>
-              <li class="flow__step"><span class="flow__n">2</span><div><strong>Split text into chunks</strong></div></li>
-              <li class="flow__step"><span class="flow__n">3</span><div><strong>Embed and store in Milvus</strong><small>vector database</small></div></li>
+              <li class="flow__step"><span class="flow__n">2</span><div><strong>Split text into chunks</strong><small>200 words each</small></div></li>
+              <li class="flow__step"><span class="flow__n">3</span><div><strong>Embed and store in Milvus</strong><small>all-MiniLM-L6-v2</small></div></li>
               <li class="flow__step"><span class="flow__n">4</span><div><strong>Chatbot answers from the documents</strong></div></li>
             </ol>
             <p class="flow__aside"><span><b>Deploy</b>Docker Compose</span><span>GitHub Actions</span><span>EC2</span><span>health check</span></p>
@@ -213,7 +227,7 @@
         <div class="project__text">
           <p class="project__no mono">C</p>
           <h3>Vehicle Damage Detection</h3>
-          <p>Trained a YOLO model to detect dents and scratches, and compared before/after videos of a car frame by frame to separate new damage from old.</p>
+          <p>Trained a YOLO model to detect dents and scratches. ORB feature matching pairs each frame of the after-video with its closest before-frame, so new damage is separated from old.</p>
           <ul class="stack"><li>Python</li><li>YOLO</li><li>OpenCV</li></ul>
           <p class="links"><a href="https://github.com/VedanshSharma53/DMG-DTN" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
         </div>
@@ -223,7 +237,7 @@
             <ol>
               <li class="flow__step"><span class="flow__n">1</span><div><strong>Before and after videos of a car</strong></div></li>
               <li class="flow__step"><span class="flow__n">2</span><div><strong>YOLO detects dents and scratches</strong><small>custom-trained model</small></div></li>
-              <li class="flow__step"><span class="flow__n">3</span><div><strong>Compare frame by frame</strong><small>OpenCV</small></div></li>
+              <li class="flow__step"><span class="flow__n">3</span><div><strong>Pair before and after frames</strong><small>ORB feature matching, OpenCV</small></div></li>
               <li class="flow__step"><span class="flow__n">4</span><div><strong>Separate new damage from old</strong></div></li>
             </ol>
           </div>
@@ -233,9 +247,10 @@
       <div class="more reveal">
         <h3 class="more__title mono">Also built</h3>
         <ul class="more__list">
+          <li><a href="https://github.com/VedanshSharma53/decisionflow" target="_blank" rel="noopener"><span class="more__name">DecisionFlow</span><span class="more__desc">Meeting decision tracker</span><span class="more__stack mono">React · Socket.IO · Claude API</span><span class="more__go" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/VedanshSharma53/RFPClient" target="_blank" rel="noopener"><span class="more__name">RFPilot</span><span class="more__desc">Drafts RFP sections from SharePoint files</span><span class="more__stack mono">FastAPI · Milvus · OpenAI</span><span class="more__go" aria-hidden="true">↗</span></a></li>
           <li><a href="https://gmaill-demo.vercel.app" target="_blank" rel="noopener"><span class="more__name">Signal</span><span class="more__desc">AI Gmail assistant</span><span class="more__stack mono">Next.js · Supabase · Gemini</span><span class="more__go" aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/VedanshSharma53/webgen" target="_blank" rel="noopener"><span class="more__name">WebGen</span><span class="more__desc">AI website generator</span><span class="more__stack mono">FastAPI · Next.js</span><span class="more__go" aria-hidden="true">↗</span></a></li>
-          <li><a href="https://github.com/VedanshSharma53/Proveneu" target="_blank" rel="noopener"><span class="more__name">Offline ID-card OCR</span><span class="more__desc">OCR for ID cards, runs offline</span><span class="more__stack mono">Tesseract · OpenCV</span><span class="more__go" aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/VedanshSharma53/MP-3-2" target="_blank" rel="noopener"><span class="more__name">SMS spam classifier</span><span class="more__desc">97% accuracy</span><span class="more__stack mono">TensorFlow</span><span class="more__go" aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
@@ -248,11 +263,11 @@
         <h2>Skills</h2>
       </header>
       <dl class="toolbox reveal">
-        <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, Java, C++, C, SQL</dd></div>
-        <div><dt>Backend &amp; frontend</dt><dd>FastAPI, Node.js, Express.js, React.js, Next.js, Tailwind CSS</dd></div>
-        <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Milvus (vector database)</dd></div>
-        <div><dt>DevOps &amp; cloud</dt><dd>Docker, Docker Compose, GitHub Actions (CI/CD), AWS (EC2, S3), PM2, Cloudflare Tunnel, Linux, Git</dd></div>
-        <div><dt>AI / ML</dt><dd>OpenAI API, RAG, Sentence Transformers, YOLO, OCR (Google Vision, Tesseract), TensorFlow</dd></div>
+        <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, SQL, Java, C++, C</dd></div>
+        <div><dt>Backend &amp; frontend</dt><dd>FastAPI, Node.js, Express.js, Socket.IO, React.js, Next.js, Tailwind CSS</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, MySQL, SQLite, Prisma, Milvus (vector database)</dd></div>
+        <div><dt>DevOps &amp; cloud</dt><dd>Docker, Docker Compose, GitHub Actions (CI/CD), AWS (EC2, S3), IIS, NSSM, Linux, Git</dd></div>
+        <div><dt>AI / ML</dt><dd>RAG, OpenAI &amp; Claude APIs, Sentence Transformers, YOLO, OpenCV, OCR (Google Vision, Tesseract), TensorFlow</dd></div>
       </dl>
     </section>
 
@@ -329,6 +344,6 @@
   </footer>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=4" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>

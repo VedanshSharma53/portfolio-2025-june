@@ -219,6 +219,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .job__body h3 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.03em; line-height: 1.15; }
 .job__role { margin-top: 6px; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--accent); }
 .job__summary { margin-top: 18px; color: var(--ink-2); font-size: 18px; }
+.job__sub { margin-top: 30px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.job__sub + .ticks { margin-top: 14px; }
 .ticks { margin-top: 22px; display: grid; gap: 12px; }
 .ticks li { position: relative; padding-left: 28px; color: var(--ink-2); }
 .ticks li::before {
